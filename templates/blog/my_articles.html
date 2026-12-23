@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}我的文章 - 我的博客{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>我的文章</h1>
+    <a href="{% url 'blog:article_create' %}" class="btn btn-primary">写文章</a>
+</div>
+
+{% for article in articles %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">
+                <a href="{% url 'blog:article_detail' article.pk %}">{{ article.title }}</a>
+            </h2>
+            <p class="text-muted mb-2">
+                状态：{{ article.get_status_display }} ·
+                分类：{{ article.category|default:"未分类" }} ·
+                创建时间：{{ article.created_at|date:"Y-m-d H:i" }}
+            </p>
+            <a href="{% url 'blog:article_edit' article.pk %}" class="btn btn-sm btn-outline-primary">编辑</a>
+
+            <form method="post" action="{% url 'blog:article_delete' article.pk %}" class="d-inline"
+                  onsubmit="return confirm('确定删除这篇文章吗？');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+        </div>
+    </div>
+{% empty %}
+    <p>你还没有文章，<a href="{% url 'blog:article_create' %}">去写一篇</a>。</p>
+{% endfor %}
+{% endblock %}

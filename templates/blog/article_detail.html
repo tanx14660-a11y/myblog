@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} - 我的博客{% endblock %}
+
+{% block content %}
+<h1 class="mb-3">{{ article.title }}</h1>
+<p class="text-muted">
+    作者：{{ article.author }} ·
+    分类：{{ article.category|default:"未分类" }} ·
+    发布时间：{{ article.published_at|date:"Y-m-d H:i" }}
+</p>
+<hr>
+<div class="mb-4">
+    {{ article.body|linebreaks }}
+</div>
+<a href="{% url 'blog:article_list' %}" class="btn btn-secondary">返回列表</a>
+{% endblock %}
