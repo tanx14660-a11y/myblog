@@ -77,4 +77,6 @@ python manage.py migrate
 python manage.py createsuperuser
 
 python manage.py runserver
+## 截图
 
+后续补充项目截图。
